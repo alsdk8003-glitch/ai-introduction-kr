@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ 
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Malgun Gothic', '맑은 고딕', sans-serif;
+      background: #0a0a1a;
+      color: #e0e0e0;
+      line-height: 1.7;
+    }
+
+    /* 헤더 */
+    header {
+      background: linear-gradient(135deg, #0d0d2b 0%, #1a1a4e 50%, #0d0d2b 100%);
+      padding: 80px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at center, rgba(100, 50, 255, 0.15) 0%, transparent 60%);
+      animation: pulse 4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.5; }
+      50% { transform: scale(1.1); opacity: 1; }
+    }
+
+    header h1 {
+      font-size: 3.5rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, #7c3aed, #3b82f6, #06b6d4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 16px;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      color: #94a3b8;
+      position: relative;
+      z-index: 1;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* 네비게이션 */
+    nav {
+      background: rgba(15, 15, 40, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 16px 20px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(124, 58, 237, 0.3);
+    }
+
+    nav a {
+      color: #94a3b8;
+      text-decoration: none;
+      margin: 0 20px;
+      font-size: 0.95rem;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #7c3aed;
+    }
+
+    /* 섹션 공통 */
+    section {
+      padding: 80px 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 12px;
+      color: #f1f5f9;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: #64748b;
+      margin-bottom: 50px;
+      font-size: 1rem;
+    }
+
+    /* AI란? */
+    #intro {
+      background: linear-gradient(180deg, #0a0a1a 0%, #0f0f2e 100%);
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .intro-text p {
+      color: #94a3b8;
+      margin-bottom: 16px;
+      font-size: 1.05rem;
+    }
+
+    .ai-icon {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .brain-container {
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1e1b4b, #312e81);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 8rem;
+      box-shadow: 0 0 60px rgba(124, 58, 237, 0.4), 0 0 120px rgba(59, 130, 246, 0.2);
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    /* 역사 타임라인 */
+    #history {
+      background: #0f0f2e;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 40px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 12px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, #7c3aed, #3b82f6, #06b6d4);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 36px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(124, 58, 237, 0.2);
+      border-radius: 12px;
+      padding: 24px;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .timeline-item:hover {
+      border-color: rgba(124, 58, 237, 0.6);
+      transform: translateX(6px);
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -34px;
+      top: 28px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #7c3aed;
+      box-shadow: 0 0 12px rgba(124, 58, 237, 0.8);
+    }
+
+    .timeline-year {
+      font-size: 0.85rem;
+      color: #7c3aed;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .timeline-item h3 {
+      font-size: 1.1rem;
+      color: #f1f5f9;
+      margin-bottom: 8px;
+    }
+
+    .timeline-item p {
+      color: #64748b;
+      font-size: 0.95rem;
+    }
+
+    /* AI 분야 카드 */
+    #fields {
+      background: #0a0a1a;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 32px 24px;
+      text-align: center;
+      transition: all 0.3s;
+      cursor: default;
+    }
+
+    .card:hover {
+      border-color: rgba(124, 58, 237, 0.5);
+      background: rgba(124, 58, 237, 0.07);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(124, 58, 237, 0.15);
+    }
+
+    .card-icon {
+      font-size: 3rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      color: #f1f5f9;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: #64748b;
+    }
+
+    /* AI 활용 사례 */
+    #usecases {
+      background: #0f0f2e;
+    }
+
+    .usecase-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .usecase-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 12px;
+      padding: 24px;
+      transition: border-color 0.3s;
+    }
+
+    .usecase-item:hover {
+      border-color: rgba(6, 182, 212, 0.4);
+    }
+
+    .usecase-icon {
+      font-size: 2.2rem;
+      flex-shrink: 0;
+    }
+
+    .usecase-item h3 {
+      font-size: 1rem;
+      color: #e2e8f0;
+      margin-bottom: 6px;
+    }
+
+    .usecase-item p {
+      font-size: 0.88rem;
+      color: #64748b;
+    }
+
+    /* 미래 전망 */
+    #future {
+      background: #0a0a1a;
+    }
+
+    .future-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 20px;
+    }
+
+    .future-card {
+      background: linear-gradient(135deg, rgba(124,58,237,0.1), rgba(59,130,246,0.1));
+      border: 1px solid rgba(124, 58, 237, 0.25);
+      border-radius: 16px;
+      padding: 28px;
+      text-align: center;
+    }
+
+    .future-card .num {
+      font-size: 2.5rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, #7c3aed, #3b82f6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .future-card p {
+      color: #94a3b8;
+      font-size: 0.9rem;
+      margin-top: 8px;
+    }
+
+    /* 윤리 섹션 */
+    #ethics {
+      background: #0f0f2e;
+    }
+
+    .ethics-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .ethics-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 20px;
+      background: rgba(255,255,255,0.02);
+      border-radius: 12px;
+      border-left: 3px solid #7c3aed;
+    }
+
+    .ethics-item .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #7c3aed;
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+
+    .ethics-item h3 {
+      font-size: 1rem;
+      color: #e2e8f0;
+      margin-bottom: 6px;
+    }
+
+    .ethics-item p {
+      font-size: 0.88rem;
+      color: #64748b;
+    }
+
+    /* 푸터 */
+    footer {
+      background: #050510;
+      text-align: center;
+      padding: 40px 20px;
+      border-top: 1px solid rgba(124, 58, 237, 0.2);
+      color: #334155;
+      font-size: 0.9rem;
+    }
+
+    footer span {
+      color: #7c3aed;
+    }
+
+    /* 반응형 */
+    @media (max-width: 768px) {
+      header h1 { font-size: 2.2rem; }
+      .intro-grid { grid-template-columns: 1fr; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .usecase-list { grid-template-columns: 1fr; }
+      .future-grid { grid-template-columns: 1fr; }
+      .ethics-list { grid-template-columns: 1fr; }
+      .ai-icon { order: -1; }
+    }
+
+    /* 배지 */
+    .badge {
+      display: inline-block;
+      background: rgba(124, 58, 237, 0.2);
+      color: #a78bfa;
+      border: 1px solid rgba(124, 58, 237, 0.4);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 0.8rem;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+    }
+
+    .highlight {
+      color: #a78bfa;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 헤더 -->
+  <header>
+    <div class="badge">ARTIFICIAL INTELLIGENCE</div>
+    <h1>인공지능(AI)의 세계</h1>
+    <p>인간의 지능을 모방하고 넘어서는 기술, 우리의 미래를 바꾸고 있는 혁명적인 기술을 탐험하세요.</p>
+  </header>
+
+  <!-- 네비게이션 -->
+  <nav>
+    <a href="#intro">AI란?</a>
+    <a href="#history">역사</a>
+    <a href="#fields">분야</a>
+    <a href="#usecases">활용 사례</a>
+    <a href="#future">미래 전망</a>
+    <a href="#ethics">AI 윤리</a>
+  </nav>
+
+  <!-- AI란? -->
+  <div id="intro" style="background: linear-gradient(180deg, #0a0a1a 0%, #0f0f2e 100%); padding: 0;">
+    <section>
+      <div class="section-title">인공지능이란 무엇인가?</div>
+      <div class="section-subtitle">인간의 학습, 추론, 문제 해결 능력을 컴퓨터로 구현하는 기술</div>
+      <div class="intro-grid">
+        <div class="intro-text">
+          <p>
+            <span class="highlight">인공지능(AI, Artificial Intelligence)</span>은 인간의 지능적 행동을
+            컴퓨터 시스템이 수행할 수 있도록 만든 기술입니다. 학습, 추론, 문제 해결,
+            언어 이해, 인식 등 인간 고유의 능력을 모사합니다.
+          </p>
+          <p>
+            1950년대 앨런 튜링의 "기계가 생각할 수 있는가?"라는 질문에서 시작된 AI는
+            이제 우리 일상 깊숙이 자리 잡아 스마트폰, 자동차, 의료, 금융 등
+            거의 모든 산업에서 활용되고 있습니다.
+          </p>
+          <p>
+            AI는 크게 <span class="highlight">좁은 AI(ANI)</span>,
+            <span class="highlight">일반 AI(AGI)</span>,
+            <span class="highlight">초지능(ASI)</span>으로 구분됩니다.
+            현재 우리가 사용하는 대부분의 AI는 특정 작업에 특화된 좁은 AI입니다.
+          </p>
+        </div>
+        <div class="ai-icon">
+          <div class="brain-container">🧠</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 역사 -->
+  <div id="history" style="background: #0f0f2e; padding: 0;">
+    <section>
+      <div class="section-title">AI의 역사</div>
+      <div class="section-subtitle">70년이 넘는 인공지능 발전의 여정</div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-year">1950년대</div>
+          <h3>AI의 탄생</h3>
+          <p>앨런 튜링이 "컴퓨터 기계와 지능" 논문을 발표하고 튜링 테스트를 제안했습니다. 1956년 존 매카시가 다트머스 회의에서 "인공지능"이라는 용어를 처음 사용했습니다.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1960~70년대</div>
+          <h3>초기 연구와 첫 번째 AI 겨울</h3>
+          <p>초기 AI 프로그램인 ELIZA가 등장했지만, 기술적 한계로 인해 연구 투자가 급감하는 첫 번째 "AI 겨울"이 찾아왔습니다.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1980년대</div>
+          <h3>전문가 시스템의 부흥</h3>
+          <p>특정 도메인의 전문 지식을 규칙으로 표현한 전문가 시스템이 산업계에서 활용되기 시작했습니다. 이후 두 번째 AI 겨울이 도래했습니다.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1990~2000년대</div>
+          <h3>머신러닝의 등장</h3>
+          <p>IBM의 딥블루가 체스 세계 챔피언을 이겼습니다. 통계적 머신러닝 기법이 발전하며 데이터 기반 AI 연구가 활성화되었습니다.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2010년대</div>
+          <h3>딥러닝 혁명</h3>
+          <p>GPU 기반 딥러닝이 이미지 인식, 음성 인식에서 획기적인 성능을 보였습니다. 구글의 AlphaGo가 이세돌 9단을 이기며 전 세계를 놀라게 했습니다.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2020년대</div>
+          <h3>생성형 AI 시대</h3>
+          <p>ChatGPT, GPT-4, Claude, Gemini 등 대형 언어 모델(LLM)이 등장해 AI가 일반 대중의 일상 도구로 자리 잡았습니다. AI가 그림, 음악, 코드, 글을 생성하는 시대가 열렸습니다.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- AI 분야 -->
+  <div id="fields" style="background: #0a0a1a; padding: 0;">
+    <section>
+      <div class="section-title">AI의 주요 분야</div>
+      <div class="section-subtitle">인공지능을 구성하는 핵심 기술 영역들</div>
+      <div class="cards-grid">
+        <div class="card">
+          <span class="card-icon">🤖</span>
+          <h3>머신러닝 (ML)</h3>
+          <p>데이터를 통해 스스로 학습하고 예측 모델을 만드는 기술. AI의 근간이 되는 핵심 분야입니다.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🧬</span>
+          <h3>딥러닝 (DL)</h3>
+          <p>인간 뇌의 신경망을 모방한 다층 신경망으로 복잡한 패턴을 학습하는 기술입니다.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">💬</span>
+          <h3>자연어 처리 (NLP)</h3>
+          <p>인간의 언어를 이해하고 생성하는 기술. 번역, 챗봇, 감성 분석 등에 활용됩니다.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">👁️</span>
+          <h3>컴퓨터 비전</h3>
+          <p>이미지와 영상을 분석하고 이해하는 기술. 얼굴 인식, 자율주행, 의료 영상 분석에 쓰입니다.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🎮</span>
+          <h3>강화학습 (RL)</h3>
+          <p>시행착오를 통해 보상을 최대화하는 방향으로 학습하는 기술. 게임 AI, 로봇 제어에 활용됩니다.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🎨</span>
+          <h3>생성형 AI</h3>
+          <p>텍스트, 이미지, 음악, 코드 등 새로운 콘텐츠를 창작하는 AI. ChatGPT, DALL-E 등이 대표적입니다.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 활용 사례 -->
+  <div id="usecases" style="background: #0f0f2e; padding: 0;">
+    <section>
+      <div class="section-title">AI 활용 사례</div>
+      <div class="section-subtitle">우리 생활 속 인공지능의 다양한 모습</div>
+      <div class="usecase-list">
+        <div class="usecase-item">
+          <span class="usecase-icon">🏥</span>
+          <div>
+            <h3>의료 · 헬스케어</h3>
+            <p>암 조기 진단, 신약 개발, 의료 영상 분석, 개인 맞춤형 치료 계획 수립에 AI가 활용됩니다.</p>
+          </div>
+        </div>
+        <div class="usecase-item">
+          <span class="usecase-icon">🚗</span>
+          <div>
+            <h3>자율주행 자동차</h3>
+            <p>카메라, 레이더, 라이다 센서 데이터를 AI가 분석해 차량을 스스로 운전합니다.</p>
+          </div>
+        </div>
+        <div class="usecase-item">
+          <span class="usecase-icon">🎵</span>
+          <div>
+            <h3>콘텐츠 추천</h3>
+            <p>유튜브, 넷플릭스, 스포티파이가 AI로 개인 취향에 맞는 콘텐츠를 추천합니다.</p>
+          </div>
+        </div>
+        <div class="usecase-item">
+          <span class="usecase-icon">💰</span>
+          <div>
+            <h3>금융 · 핀테크</h3>
+            <p>사기 탐지, 신용 평가, 알고리즘 트레이딩, 로보어드바이저에 AI가 핵심 역할을 합니다.</p>
+          </div>
+        </div>
+        <div class="usecase-item">
+          <span class="usecase-icon">📚</span>
+          <div>
+            <h3>교육</h3>
+            <p>개인 맞춤형 학습, 자동 채점, AI 튜터 등을 통해 교육의 효율과 접근성을 높입니다.</p>
+          </div>
+        </div>
+        <div class="usecase-item">
+          <span class="usecase-icon">🌾</span>
+          <div>
+            <h3>농업</h3>
+            <p>드론과 AI로 작물 상태를 모니터링하고, 병해충 예방 및 수확량 예측을 수행합니다.</p>
+          </div>
+        </div>
+        <div class="usecase-item">
+          <span class="usecase-icon">🔒</span>
+          <div>
+            <h3>사이버 보안</h3>
+            <p>이상 행동 탐지, 악성코드 분류, 실시간 위협 분석으로 사이버 공격을 방어합니다.</p>
+          </div>
+        </div>
+        <div class="usecase-item">
+          <span class="usecase-icon">🌍</span>
+          <div>
+            <h3>기후 · 환경</h3>
+            <p>기후 변화 예측, 에너지 효율 최적화, 탄소 배출 감소 전략 수립에 AI가 기여합니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 미래 전망 -->
+  <div id="future" style="background: #0a0a1a; padding: 0;">
+    <section>
+      <div class="section-title">AI의 미래 전망</div>
+      <div class="section-subtitle">인공지능이 가져올 세상의 변화</div>
+      <div class="future-grid">
+        <div class="future-card">
+          <div class="num">$15.7조</div>
+          <p>2030년까지 AI가 세계 경제에 기여할 것으로 예상되는 금액 (PWC 보고서)</p>
+        </div>
+        <div class="future-card">
+          <div class="num">97M+</div>
+          <p>2025년까지 AI로 새롭게 창출될 일자리 수 (세계경제포럼 전망)</p>
+        </div>
+        <div class="future-card">
+          <div class="num">40%</div>
+          <p>AI 자동화의 영향을 받을 수 있는 전체 직업의 비율 (IMF 분석)</p>
+        </div>
+      </div>
+
+      <div style="margin-top: 50px;">
+        <div class="section-subtitle" style="margin-bottom: 30px;">앞으로 주목해야 할 AI 트렌드</div>
+        <div class="usecase-list">
+          <div class="usecase-item">
+            <span class="usecase-icon">🧠</span>
+            <div>
+              <h3>AGI (일반 인공지능)</h3>
+              <p>특정 분야를 넘어 인간처럼 다양한 영역에서 범용적으로 추론할 수 있는 AI 개발이 활발히 연구되고 있습니다.</p>
+            </div>
+          </div>
+          <div class="usecase-item">
+            <span class="usecase-icon">⚡</span>
+            <div>
+              <h3>소형 언어 모델 (SLM)</h3>
+              <p>스마트폰, IoT 기기에서 직접 실행되는 경량화된 AI가 엣지 컴퓨팅 환경을 변화시키고 있습니다.</p>
+            </div>
+          </div>
+          <div class="usecase-item">
+            <span class="usecase-icon">🤝</span>
+            <div>
+              <h3>AI 에이전트</h3>
+              <p>스스로 계획하고 실행하며 여러 작업을 자율적으로 처리하는 AI 에이전트 기술이 빠르게 발전하고 있습니다.</p>
+            </div>
+          </div>
+          <div class="usecase-item">
+            <span class="usecase-icon">🔬</span>
+            <div>
+              <h3>멀티모달 AI</h3>
+              <p>텍스트, 이미지, 음성, 영상을 동시에 이해하고 처리하는 멀티모달 AI가 새로운 가능성을 열고 있습니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 윤리 -->
+  <div id="ethics" style="background: #0f0f2e; padding: 0;">
+    <section>
+      <div class="section-title">AI 윤리와 과제</div>
+      <div class="section-subtitle">강력한 기술에는 그에 걸맞은 책임이 따릅니다</div>
+      <div class="ethics-list">
+        <div class="ethics-item">
+          <div class="dot"></div>
+          <div>
+            <h3>편향성과 공정성</h3>
+            <p>AI는 편향된 데이터를 학습하면 차별적 결과를 낼 수 있습니다. 공정하고 다양한 데이터셋 구성이 중요합니다.</p>
+          </div>
+        </div>
+        <div class="ethics-item">
+          <div class="dot"></div>
+          <div>
+            <h3>개인정보 보호</h3>
+            <p>AI 학습에 사용되는 방대한 데이터에는 개인정보가 포함될 수 있어, 엄격한 데이터 보호 정책이 필요합니다.</p>
+          </div>
+        </div>
+        <div class="ethics-item">
+          <div class="dot"></div>
+          <div>
+            <h3>투명성과 설명 가능성</h3>
+            <p>AI가 내린 결정의 근거를 인간이 이해할 수 있어야 합니다. 블랙박스 AI에 대한 규제가 강화되고 있습니다.</p>
+          </div>
+        </div>
+        <div class="ethics-item">
+          <div class="dot"></div>
+          <div>
+            <h3>일자리 대체</h3>
+            <p>자동화로 인한 일자리 변화에 대비해 재교육 프로그램과 사회적 안전망 구축이 필요합니다.</p>
+          </div>
+        </div>
+        <div class="ethics-item">
+          <div class="dot"></div>
+          <div>
+            <h3>딥페이크와 허위정보</h3>
+            <p>생성형 AI를 악용한 허위 정보 및 딥페이크 콘텐츠가 사회적 신뢰를 위협할 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="ethics-item">
+          <div class="dot"></div>
+          <div>
+            <h3>AI 안전성</h3>
+            <p>AI가 인간의 가치와 의도에 맞게 행동하도록 안전하게 정렬(Alignment)하는 연구가 전 세계적으로 진행 중입니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 푸터 -->
+  <footer>
+    <p>인공지능은 도구입니다. 어떻게 사용하느냐는 <span>우리 인간</span>의 선택입니다.</p>
+    <p style="margin-top: 12px;">© 2026 AI 소개 페이지 &nbsp;|&nbsp; 지식은 나눌수록 커집니다.</p>
+  </footer>
+
+</body>
+</html>
